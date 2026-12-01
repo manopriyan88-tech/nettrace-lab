@@ -1,0 +1,9 @@
+streamlit>=1.35.0
+plotly>=5.20.0
+pandas>=2.0.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+psutil>=5.9.0
+requests>=2.31.0
+# Optional for Tab 7 live packet capture (also requires Npcap + Admin on Windows):
+# scapy>=2.5.0
