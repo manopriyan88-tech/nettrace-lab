@@ -21,6 +21,33 @@ python tests\test_core.py
 streamlit run app.py
 ```
 
+## Running Locally (Offline Mode)
+You can run the dashboard completely offline on your local machine without Admin privileges:
+```powershell
+streamlit run app.py
+```
+By default, Streamlit opens at `http://localhost:8501` using the dark theme and headless settings in [.streamlit/config.toml](.streamlit/config.toml). When offline, you can still explore:
+- **Tab 3 (Layer 4 & Encapsulation)** for local sockets and L7→L2 encapsulation diagrams
+- **Tab 4 (Hop-by-Hop Route)** using the built-in offline sample trace
+- **Tab 6 (ML Anomalies)** using synthetic latency/jitter/loss telemetry
+- **Tab 7 (Scapy Sniffer)** using the offline raw IPv4/TCP/UDP hex header parser
+
+## Embedding the Dashboard (`?embed=true`)
+To embed NetTrace Lab inside a webpage, documentation portal, or portfolio iframe without Streamlit's top toolbar and chrome, append `?embed=true` to the running app URL:
+- Local URL: `http://localhost:8501/?embed=true`
+- Deployed URL: `https://<your-service>.onrender.com/?embed=true`
+
+Example HTML `<iframe>`:
+```html
+<iframe
+  src="https://<your-service>.onrender.com/?embed=true"
+  width="100%"
+  height="850"
+  style="border: 0;"
+  title="NetTrace Lab Dashboard"
+></iframe>
+```
+
 ## Privacy & Limitations
 - Enable **Privacy Mask** in the sidebar to mask private IPs (`192.168.x.x`), public IPs (`<PUBLIC_IP>`), and MACs (`aa:bb:cc:dd:ee:ff`) during demos.
 - Traceroute RTTs are approximate (routers may rate-limit or deprioritize ICMP).
